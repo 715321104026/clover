@@ -6,19 +6,25 @@ import Navbar from "./components/Navbar";
 import HeroPages from "./Pages/HeroPages";
 import Footer from "./components/Footer";
 
+import ProductPages from "./Pages/ProductPages";
+import ReviewPage from "./Pages/ReviewPage";
+import BenifitPages from "./Pages/BenifitPages";
+import PricingPages from "./Pages/PricingPages";
 
-export default function App() {
+
+
+
+export default function App() {      
   return (
   <BrowserRouter>
       <Navbar />
 
       <Routes>
         <Route path="/" element={<HeroPages />} />
-        {/* <Route path="/product" element={<Product />} />
-        <Route path="/reviews" element={<Reviews />} />
-        <Route path="/benefits" element={<Benefits />} />
-        <Route path="/pricing" element={<Pricing />} />
-        <Route path="/changelog" element={<Changelog />} /> */}
+         <Route path="/product" element={<ProductPages/>} />
+         <Route path="/reviews" element={<ReviewPage/>}/>
+         <Route path="/benefits" element={<BenifitPages/>}/>
+         <Route path="/pricing" element={<PricingPages/>}/>
       </Routes>
       <Footer/>
       </BrowserRouter>

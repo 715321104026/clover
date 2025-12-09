@@ -5,7 +5,6 @@ import { FiStar, FiBarChart2, FiRefreshCw, FiTrendingUp } from "react-icons/fi";
 
 export default function WhyChooseUs() {
 
-  // Marquee items
   const items = [
     "Real-Time Reports",
     "Secure Transactions",
@@ -20,7 +19,7 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section className="relative w-full py-28 bg-[#fbfef3] overflow-hidden">
+    <section className="relative w-full py-28 bg-[#f3ffdb] overflow-hidden">
 
       {/* Decorative swirl */}
       <motion.img
@@ -34,7 +33,7 @@ export default function WhyChooseUs() {
 
       <div className="max-w-7xl mx-auto px-5 relative z-10">
 
-        {/* Section Badge */}
+        {/* Badge */}
         <div className="flex items-center gap-2 text-green-700 font-semibold">
           <FiStar className="text-green-600 text-xl" />
           <span>THE CLOVER ADVANTAGES</span>
@@ -51,7 +50,7 @@ export default function WhyChooseUs() {
           ensuring you get the best value for your business with every transaction.
         </p>
 
-        {/* Feature Cards */}
+        {/* Feature cards */}
         <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
 
           {/* Card 1 */}
@@ -113,16 +112,16 @@ export default function WhyChooseUs() {
 
         </div>
 
-        {/* ================= TWO-ROW MARQUEE ================= */}
+        {/* Two-row marquee */}
         <section className="relative w-full py-20 mt-20 overflow-hidden">
 
-          {/* Left Fade */}
-          <div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-green-200 to-transparent pointer-events-none"></div>
+          {/* Left fade */}
+          <div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-[#f3ffdb] to-transparent pointer-events-none"></div>
 
-          {/* Right Fade */}
-          <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-green-200 to-transparent pointer-events-none"></div>
+          {/* Right fade */}
+          <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-[#fcfff5] to-transparent pointer-events-none"></div>
 
-          {/* Row 1 – Move Left */}
+          {/* Row 1 */}
           <div className="overflow-hidden mb-6">
             <motion.div
               animate={{ x: ["0%", "-100%"] }}
@@ -135,7 +134,7 @@ export default function WhyChooseUs() {
             >
               {[...items, ...items].map((label, i) => (
                 <div
-                  key={"row1-" + i}
+                  key={`row1-${i}`}
                   className="px-6 py-3 bg-white text-gray-700 font-medium rounded-3xl shadow-sm border border-gray-200 hover:shadow-md transition whitespace-nowrap"
                 >
                   {label}
@@ -144,7 +143,7 @@ export default function WhyChooseUs() {
             </motion.div>
           </div>
 
-          {/* Row 2 – Move Right */}
+          {/* Row 2 */}
           <div className="overflow-hidden">
             <motion.div
               animate={{ x: ["-100%", "0%"] }}
@@ -157,7 +156,7 @@ export default function WhyChooseUs() {
             >
               {[...items, ...items].map((label, i) => (
                 <div
-                  key={"row2-" + i}
+                  key={`row2-${i}`}
                   className="px-6 py-3 bg-white text-gray-700 font-medium rounded-3xl shadow-sm border border-gray-200 hover:shadow-md transition whitespace-nowrap"
                 >
                   {label}
