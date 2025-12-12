@@ -35,7 +35,7 @@ export default function Benefits() {
   };
 
   return (
-    <section className="relative w-full py-28 bg-gradient-to-br from-green-[#f3ffdb] to-white overflow-hidden">
+    <section id="benefits" className="relative w-full py-28 bg-gradient-to-br from-green-[#f3ffdb] to-white overflow-hidden">
 
       {/* Floating Decorative Swirl */}
       <motion.img
@@ -127,7 +127,7 @@ export default function Benefits() {
               whileInView="visible"
               viewport={{ once: true }}
               whileHover={hoverAnim}
-              className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 transition cursor-pointer"
+              className="bg-[#f8ffeb] p-8 rounded-2xl shadow-sm border border-gray-100 transition cursor-pointer"
             >
               <div className="flex justify-between items-start">
                 {item.icon}

@@ -1,24 +1,23 @@
 // src/components/Navbar.jsx
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import { FiX } from "react-icons/fi";
 import { MdArrowOutward } from "react-icons/md";
 
 function TwoLineMenu() {
   return (
-    <div className="flex flex-col gap-[6px]">
-      <span className="w-7 h-[2px] bg-black rounded"></span>
-      <span className="w-5 h-[2px] bg-black rounded"></span>
+    <div className="flex flex-col gap-[5px]">
+      <span className="w-7 h-[2.5px] bg-black rounded-full"></span>
+      <span className="w-7 h-[2.5px] bg-black rounded-full"></span>
     </div>
   );
 }
 
 const navItems = [
-  { id: 1, label: "Product", path: "/product" },
-  { id: 2, label: "Reviews", path: "/reviews" },
-  { id: 3, label: "Benefits", path: "/benefits" },
-  { id: 4, label: "Pricing", path: "/pricing" },
-  { id: 5, label: "Changelog", path: "/changelog" },
+  { id: 1, label: "Product", hash: "#product" },
+  { id: 2, label: "Reviews", hash: "#reviews" },
+  { id: 3, label: "Benefits", hash: "#benefits" },
+  { id: 4, label: "Pricing", hash: "#pricing" },
+  { id: 5, label: "Changelog", hash: "changelog" },
 ];
 
 export default function Navbar() {
@@ -28,17 +27,17 @@ export default function Navbar() {
     <nav className="w-full fixed top-4 left-0 z-[999] flex justify-center px-4">
 
       {/* NAVBAR BOX */}
-      <div
-        className="
-          w-full max-w-7xl
+      <div className="
+          relative w-full max-w-7xl
           bg-white/70 backdrop-blur-xl shadow-lg border border-gray-200
           rounded-2xl px-6 py-4 transition-all
           grid grid-cols-3 items-center
         "
       >
+
         {/* LEFT — LOGO */}
-        <Link
-          to="/"
+        <a
+          href="/"
           className="flex items-center gap-2 cursor-pointer text-xl font-semibold"
           onClick={() => setOpen(false)}
         >
@@ -47,35 +46,39 @@ export default function Navbar() {
             className="w-[110px] md:w-[140px]"
             alt="Clover Logo"
           />
-        </Link>
+        </a>
 
         {/* CENTER — NAV ITEMS */}
         <div className="hidden md:flex justify-center gap-10 text-gray-700 font-medium">
           {navItems.map((nav) => (
-            <Link
+            <a
               key={nav.id}
-              to={nav.path}
+              href={`/${nav.hash}`}
               className="hover:text-black transition"
             >
               {nav.label}
-            </Link>
+            </a>
           ))}
         </div>
 
         {/* RIGHT — CTA BUTTON */}
         <div className="hidden md:flex justify-end">
-          <Link
-            to="/get"
+          <a
+            href="/#get"
             className="px-6 py-2 rounded-xl bg-black text-white hover:bg-gray-900 transition flex items-center gap-2"
           >
             <MdArrowOutward className="text-lg" />
             Get Clover
-          </Link>
+          </a>
         </div>
 
-        {/* Mobile Menu Button */}
+        {/* MOBILE MENU BUTTON */}
         <button
-          className="md:hidden text-2xl justify-self-end"
+          className="
+            md:hidden
+            absolute right-4 top-1/2 -translate-y-1/2
+            text-2xl
+          "
           onClick={() => setOpen(!open)}
         >
           {open ? <FiX /> : <TwoLineMenu />}
@@ -93,23 +96,23 @@ export default function Navbar() {
           "
         >
           {navItems.map((nav) => (
-            <Link
+            <a
               key={nav.id}
-              to={nav.path}
+              href={`/${nav.hash}`}
               className="py-3 text-gray-800 text-lg font-medium w-full text-center"
               onClick={() => setOpen(false)}
             >
               {nav.label}
-            </Link>
+            </a>
           ))}
 
-          <Link
-            to="/get"
+          <a
+            href="/#get"
             className="mt-4 px-5 py-3 rounded-xl bg-black text-white font-medium w-full text-center"
             onClick={() => setOpen(false)}
           >
             Get Clover
-          </Link>
+          </a>
         </div>
       )}
     </nav>

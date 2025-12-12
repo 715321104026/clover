@@ -1,7 +1,8 @@
 // src/sections/ProductFeature.jsx
 import React from "react";
 import { motion } from "framer-motion";
-import { FiBox, FiArrowRight } from "react-icons/fi";
+import { FiBox } from "react-icons/fi";
+import { MdArrowOutward } from "react-icons/md";
 
 export default function ProductFeature() {
   // Fade + blur animation
@@ -16,7 +17,7 @@ export default function ProductFeature() {
   };
 
   return (
-    <section className="relative w-full py-24 bg-[#f3ffdb] overflow-hidden">
+    <section id="product" className="relative w-full py-24 bg-[#f3ffdb] overflow-hidden">
 
       {/* Decorative Swirl Icon */}
       <motion.svg
@@ -85,7 +86,7 @@ export default function ProductFeature() {
             className="mt-8 px-6 py-3 rounded-xl bg-black text-white font-medium 
                        hover:bg-gray-900 transition flex items-center gap-2"
           >
-            <FiArrowRight /> Get Started
+            <MdArrowOutward /> Get Started
           </motion.button>
         </div>
 

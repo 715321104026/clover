@@ -1,7 +1,8 @@
 // src/sections/CustomizablePlans.jsx
 import React from "react";
 import { motion } from "framer-motion";
-import { FiBox, FiArrowRight } from "react-icons/fi";
+import { FiBox } from "react-icons/fi";
+import { MdArrowOutward } from "react-icons/md";
 
 export default function CustomizablePlans() {
   // Fade + blur animation
@@ -85,7 +86,7 @@ export default function CustomizablePlans() {
             className="mt-8 px-6 py-3 rounded-xl bg-black text-white font-medium 
                        hover:bg-gray-900 transition flex items-center gap-2 shadow-lg"
           >
-            <FiArrowRight /> Get Started
+           <MdArrowOutward /> Get Started
           </motion.button>
         </div>
 

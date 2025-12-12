@@ -10,6 +10,7 @@ import ProductPages from "./Pages/ProductPages";
 import ReviewPage from "./Pages/ReviewPage";
 import BenifitPages from "./Pages/BenifitPages";
 import PricingPages from "./Pages/PricingPages";
+import Changelog from "./Pages/Changelog";
 
 
 
@@ -25,6 +26,7 @@ export default function App() {
          <Route path="/reviews" element={<ReviewPage/>}/>
          <Route path="/benefits" element={<BenifitPages/>}/>
          <Route path="/pricing" element={<PricingPages/>}/>
+         <Route path="/changelog" element={<Changelog/>}/>
       </Routes>
       <Footer/>
       </BrowserRouter>

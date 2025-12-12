@@ -19,7 +19,7 @@ export default function WhyChooseUs() {
   ];
 
   return (
-    <section className="relative w-full py-28 bg-[#f3ffdb] overflow-hidden">
+    <section className="relative w-full py-24 md:py-32 bg-[#f3ffdb] overflow-hidden">
 
       {/* Decorative swirl */}
       <motion.img
@@ -28,10 +28,10 @@ export default function WhyChooseUs() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 0.8 }}
         transition={{ duration: 1 }}
-        className="absolute right-10 top-24 w-40 md:w-52 opacity-50 pointer-events-none select-none"
+        className="absolute right-4 md:right-10 top-10 md:top-24 w-28 md:w-52 opacity-40 pointer-events-none select-none"
       />
 
-      <div className="max-w-7xl mx-auto px-5 relative z-10">
+      <div className="max-w-7xl mx-auto px-5 md:px-8 relative z-10">
 
         {/* Badge */}
         <div className="flex items-center gap-2 text-green-700 font-semibold">
@@ -40,86 +40,69 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Heading */}
-        <h2 className="text-4xl md:text-5xl font-bold mt-4 text-gray-900">
+        <h2 className="text-3xl md:text-5xl font-bold mt-4 text-gray-900 leading-snug">
           Why Choose Us ?
         </h2>
 
         {/* Subheading */}
-        <p className="text-gray-600 max-w-2xl mt-4 text-lg leading-relaxed">
+        <p className="text-gray-600 max-w-2xl mt-4 text-base md:text-lg leading-relaxed">
           Leverage the power of AI to automatically optimize your purchases,
           ensuring you get the best value for your business with every transaction.
         </p>
 
-        {/* Feature cards */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* Feature Cards */}
+        <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
 
-          {/* Card 1 */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100"
-          >
-            <div className="w-12 h-12 flex items-center justify-center rounded-full bg-black text-white text-xl">
-              <FiTrendingUp />
-            </div>
-            <h3 className="text-2xl font-semibold mt-6">
-              AI-Optimized Savings – <br /> No Effort Required
-            </h3>
-            <p className="text-gray-600 mt-3 leading-relaxed">
-              Never miss an opportunity to save. Our AI adjusts dynamically to maximize your savings.
-            </p>
-          </motion.div>
+          {/* Card Component */}
+          {[
+            {
+              icon: <FiTrendingUp />,
+              title: "AI-Optimized Savings – No Effort Required",
+              desc: "Never miss an opportunity to save. Our AI adjusts dynamically to maximize your savings."
+            },
+            {
+              icon: <FiBarChart2 />,
+              title: "Real-Time Insights – Smarter Spending",
+              desc: "Stay in control with detailed analytics and intelligent insights."
+            },
+            {
+              icon: <FiRefreshCw />,
+              title: "Flexible Plans – Tailored for You",
+              desc: "Adaptive plans help ensure maximum value for your business."
+            }
+          ].map((card, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 + index * 0.1 }}
+              className="bg-white p-7 md:p-8 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition"
+            >
+              <div className="w-12 h-12 flex items-center justify-center rounded-full bg-black text-white text-xl">
+                {card.icon}
+              </div>
 
-          {/* Card 2 */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100"
-          >
-            <div className="w-12 h-12 flex items-center justify-center rounded-full bg-black text-white text-xl">
-              <FiBarChart2 />
-            </div>
-            <h3 className="text-2xl font-semibold mt-6">
-              Real-Time Insights – <br /> Smarter Spending
-            </h3>
-            <p className="text-gray-600 mt-3 leading-relaxed">
-              Stay in control with detailed analytics and intelligent insights.
-            </p>
-          </motion.div>
+              <h3 className="text-xl md:text-2xl font-semibold mt-6">
+                {card.title}
+              </h3>
 
-          {/* Card 3 */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100"
-          >
-            <div className="w-12 h-12 flex items-center justify-center rounded-full bg-black text-white text-xl">
-              <FiRefreshCw />
-            </div>
-            <h3 className="text-2xl font-semibold mt-6">
-              Flexible Plans – <br /> Tailored for You
-            </h3>
-            <p className="text-gray-600 mt-3 leading-relaxed">
-              Adaptive plans help ensure maximum value for your business.
-            </p>
-          </motion.div>
+              <p className="text-gray-600 mt-3 leading-relaxed text-sm md:text-base">
+                {card.desc}
+              </p>
+            </motion.div>
+          ))}
 
         </div>
 
-        {/* Two-row marquee */}
-        <section className="relative w-full py-20 mt-20 overflow-hidden">
+        {/* Two Row Marquee */}
+        <section className="relative w-full py-16 mt-20 overflow-hidden">
 
-          {/* Left fade */}
-          <div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-[#f3ffdb] to-transparent pointer-events-none"></div>
+          {/* Left blur fade */}
+          <div className="absolute left-0 top-0 h-full w-20 md:w-32 bg-gradient-to-r from-[#f3ffdb] via-[#f3ffdb]/70 to-transparent backdrop-blur-[2px] pointer-events-none"></div>
 
-          {/* Right fade */}
-          <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-[#fcfff5] to-transparent pointer-events-none"></div>
+          {/* Right blur fade */}
+          <div className="absolute right-0 top-0 h-full w-20 md:w-32 bg-gradient-to-l from-[#f3ffdb] via-[#f3ffdb]/70 to-transparent backdrop-blur-[2px] pointer-events-none"></div>
 
           {/* Row 1 */}
           <div className="overflow-hidden mb-6">
@@ -127,7 +110,7 @@ export default function WhyChooseUs() {
               animate={{ x: ["0%", "-100%"] }}
               transition={{
                 repeat: Infinity,
-                duration: 20,
+                duration: 22,
                 ease: "linear",
               }}
               className="flex gap-6 whitespace-nowrap"
@@ -135,7 +118,7 @@ export default function WhyChooseUs() {
               {[...items, ...items].map((label, i) => (
                 <div
                   key={`row1-${i}`}
-                  className="px-6 py-3 bg-white text-gray-700 font-medium rounded-3xl shadow-sm border border-gray-200 hover:shadow-md transition whitespace-nowrap"
+                  className="px-5 py-3 bg-white text-gray-700 text-sm md:text-base font-medium rounded-3xl shadow-sm border border-gray-200 hover:shadow-md transition"
                 >
                   {label}
                 </div>
@@ -149,7 +132,7 @@ export default function WhyChooseUs() {
               animate={{ x: ["-100%", "0%"] }}
               transition={{
                 repeat: Infinity,
-                duration: 22,
+                duration: 24,
                 ease: "linear",
               }}
               className="flex gap-6 whitespace-nowrap"
@@ -157,7 +140,7 @@ export default function WhyChooseUs() {
               {[...items, ...items].map((label, i) => (
                 <div
                   key={`row2-${i}`}
-                  className="px-6 py-3 bg-white text-gray-700 font-medium rounded-3xl shadow-sm border border-gray-200 hover:shadow-md transition whitespace-nowrap"
+                  className="px-5 py-3 bg-white text-gray-700 text-sm md:text-base font-medium rounded-3xl shadow-sm border border-gray-200 hover:shadow-md transition"
                 >
                   {label}
                 </div>

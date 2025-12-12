@@ -117,7 +117,7 @@ export default function ClientReviews() {
   ];
 
   return (
-    <section className="relative w-full py-28 bg-[#f3ffdb] overflow-hidden">
+    <section id="reviews" className="relative w-full py-28 bg-[#f3ffdb] overflow-hidden">
 
       {/* Floating Swirl Decoration */}
       <motion.svg

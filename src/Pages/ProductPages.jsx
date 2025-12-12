@@ -3,7 +3,7 @@ import HeroPages from './HeroPages'
 
 function ProductPages() {
   return (
-    <div>
+    <div className=''>
       <HeroPages/>
     </div>
   )

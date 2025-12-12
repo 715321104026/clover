@@ -57,7 +57,7 @@ export default function Pricing() {
   ];
 
   return (
-    <section className="relative w-full py-28 bg-[#f3ffdb] overflow-hidden">
+    <section id="pricing" className="relative w-full py-28 bg-[#f3ffdb] overflow-hidden">
 
       {/* Floating swirl decoration */}
       <motion.svg
